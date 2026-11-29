@@ -1,15 +1,13 @@
 {
-  "name": "STAR WAR - Photo Battle",
-  "short_name": "STAR WAR",
-  "description": "STAR WAR Photo Battle",
+  "name": "BATTLE KING",
+  "short_name": "Battle King",
+  "description": "Pakistan Biggest Photo Battle App",
   "start_url": "./index.html",
   "display": "standalone",
-  "background_color": "#0a0605",
+  "background_color": "#050505",
   "theme_color": "#ff6a00",
-  "orientation": "portrait",
   "icons": [
-    {"src": "icon-512.png","sizes": "192x192","type": "image/png","purpose": "any"},
-    {"src": "icon-512.png","sizes": "512x512","type": "image/png","purpose": "any"},
-    {"src": "icon-512.png","sizes": "512x512","type": "image/png","purpose": "maskable"}
+    { "src": "logo.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "logo.png", "sizes": "512x512", "type": "image/png" }
   ]
 }
