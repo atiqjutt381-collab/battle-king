@@ -31,7 +31,7 @@ button{cursor:pointer;border:none;font-family:inherit} img{object-fit:cover}
 .vs-row{display:flex;align-items:center;gap:10px} .vs-row img{width:64px;height:64px;border-radius:14px;border:2px solid var(--orange)}
 .vs-circle{width:42px;height:42px;background:linear-gradient(135deg,#ff6a00,#ff2d55);border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900;flex-shrink:0}
 .vs-row .name{font-weight:800;font-size:14px} .vs-row small{color:var(--muted);font-size:11px}
-.bar{height:8px;background:#333;border-radius:10px;overflow:hidden;margin:10px 0;display:flex} .bar i{display:block;height:100%} .bar .a{background:var(--orange);width:62%} .bar .b{background:#00a8ff;width:38%}
+.bar{height:8px;background:#333;border-radius:10px;overflow:hidden;margin:10px 0;display:flex} .bar i{display:block;height:100%} .bar .a{background:var(--orange)} .bar .b{background:#00a8ff}
 .vote-row{display:flex;gap:8px} .vote-btn{flex:1;padding:11px;border-radius:12px;font-weight:900;color:#fff;font-size:13px} .vote-btn.o{background:var(--orange)} .vote-btn.b{background:#007bff}
 .gift-row{display:flex;gap:8px;margin-top:10px;overflow-x:auto;padding-bottom:2px} .gift{flex-shrink:0;background:var(--card2);border:1px solid #333;padding:8px 10px;border-radius:14px;text-align:center;font-size:11px;min-width:62px} .gift div{font-size:22px} .gift span{color:var(--gold);font-weight:800}
 .trend{margin:8px 14px;background:var(--card);border-radius:16px;padding:12px;display:flex;gap:12px;align-items:center;cursor:pointer}
@@ -61,16 +61,31 @@ button{cursor:pointer;border:none;font-family:inherit} img{object-fit:cover}
 <div class="fire-bg"></div><div class="toast" id="toast"></div>
 <div class="header">
   <div class="logo-box" id="secretLogo"><img src="logo.png" onerror="this.src='https://via.placeholder.com/42/ff6a00/fff?text=B'"><div><b>BATTLE <span>KING</span></b><small>TOP BATTLE APP</small></div></div>
-  <div class="top-right"><div class="coins">🪙 <span id="coinBal">1,240</span></div><button class="topup-btn" onclick="showPage('topup')">+ TOP UP</button></div>
+  <div class="top-right"><div class="coins">🪙 <span id="coinBal">0</span></div><button class="topup-btn" onclick="showPage('topup')">+ TOP UP</button></div>
+</div>
+
+<!-- AUTH PAGE - NEW FIXED -->
+<div class="page" id="page-auth">
+  <div class="card" style="text-align:center;border-color:var(--orange);margin-top:20px">
+    <div style="font-size:50px">👑</div><h2 style="margin:8px 0">BATTLE KING</h2>
+    <p style="color:var(--muted);font-size:13px">Login karo ya naya Account banao<br>100 Free Coins milenge!</p>
+    <input class="input" id="authName" placeholder="Username - Ex: Ahmed King">
+    <input class="input" id="authEmail" placeholder="Email - Ex: ahmed@gmail.com">
+    <input class="input" id="authPass" type="password" placeholder="Password - 6+ letters">
+    <button class="btn-orange" onclick="doSignup()">🔥 SIGNUP - FREE 100 COINS</button>
+    <button class="btn-outline" onclick="doLogin()">LOGIN</button>
+    <p id="authMsg" style="color:var(--gold);font-size:13px;margin-top:10px"></p>
+  </div>
 </div>
 
 <div class="page active" id="page-home">
   <div class="hero"><span class="hero-label">TODAY'S BATTLE</span><h2>KING OF <span>THE DAY</span></h2><p>Vote - Send Gift - Become King! New King Every Day!</p>
   <div class="king-card"><img src="https://i.pravatar.cc/150?img=12" onclick="openProfile('Ahmed King')"><div onclick="openProfile('Ahmed King')" style="cursor:pointer"><b>Ahmed King</b><br><small>12,450 Votes | 856 Gifts</small><br><small style="color:#fff">#1 - Mangla, Azad Kashmir</small></div><button class="crown-btn" onclick="vote('Ahmed King')">VOTE</button></div></div>
   <div class="section-title"><b>LIVE BATTLES</b><span>View All</span></div>
+  <div id="liveBattles"></div>
   <div class="battle-card"><div style="display:flex;justify-content:space-between"><span class="live-badge">LIVE | 2.4k Watching</span><span style="color:var(--muted);font-size:12px">Ends in 02:14:33</span></div>
   <div class="vs-row" style="margin-top:12px"><div style="text-align:center;flex:1;cursor:pointer" onclick="openProfile('Ali')"><img src="https://i.pravatar.cc/150?img=13"><div class="name">Ali</div><small>8,240 Votes</small></div><div class="vs-circle">VS</div><div style="text-align:center;flex:1;cursor:pointer" onclick="openProfile('Usman')"><img src="https://i.pravatar.cc/150?img=32"><div class="name">Usman</div><small>5,120 Votes</small></div></div>
-  <div class="bar"><i class="a"></i><i class="b"></i></div><div class="vote-row"><button class="vote-btn o" onclick="vote('Ali')">VOTE ALI</button><button class="vote-btn b" onclick="vote('Usman')">VOTE USMAN</button></div>
+  <div class="bar"><i class="a" style="width:62%"></i><i class="b" style="width:38%"></i></div><div class="vote-row"><button class="vote-btn o" onclick="vote('Ali')">VOTE ALI</button><button class="vote-btn b" onclick="vote('Usman')">VOTE USMAN</button></div>
   <div class="gift-row"><div class="gift" onclick="sendGift('Fire',10)"><div>🔥</div>Fire<br><span>10 Coins</span></div><div class="gift" onclick="sendGift('Rose',25)"><div>🌹</div>Rose<br><span>25 Coins</span></div><div class="gift" onclick="sendGift('Crown',100)"><div>👑</div>Crown<br><span>100 Coins</span></div><div class="gift" onclick="sendGift('Lion',500)"><div>🦁</div>Lion<br><span>500 Coins</span></div><div class="gift" onclick="sendGift('Diamond',1000)"><div>💎</div>Diamond<br><span>1000 Coins</span></div><div class="gift" onclick="sendGift('Rocket',2000)"><div>🚀</div>Rocket<br><span>2000 Coins</span></div></div></div>
   <div class="section-title"><b>TRENDING KINGS</b><span>Top 10</span></div><div id="trending"></div>
   <div class="card" style="text-align:center"><h3>GANG WAR - LIVE!</h3><p style="color:var(--muted);font-size:13px">Phoenix vs Shadow - 1,200 People Watching</p><button class="btn-orange" onclick="showPage('gang')">JOIN GANG WAR</button></div>
@@ -79,7 +94,7 @@ button{cursor:pointer;border:none;font-family:inherit} img{object-fit:cover}
 <div class="page" id="page-battle">
   <div class="section-title"><b>BATTLE ARENA</b><span class="live-badge">LIVE</span></div>
   <div class="battle-card" style="border-color:var(--orange)"><div class="vs-row"><div style="text-align:center;flex:1;cursor:pointer" onclick="openProfile('Bilal')"><img src="https://i.pravatar.cc/150?img=59" style="width:80px;height:80px"><div class="name">Bilal Fire</div><small>Level 12 | 45 Wins</small></div><div class="vs-circle" style="width:56px;height:56px;font-size:18px">VS</div><div style="text-align:center;flex:1;cursor:pointer" onclick="openProfile('Hamza')"><img src="https://i.pravatar.cc/150?img=68" style="width:80px;height:80px"><div class="name">Hamza King</div><small>Level 15 | 67 Wins</small></div></div><div class="bar" style="height:12px;margin-top:14px"><i class="a" style="width:58%"></i><i class="b" style="width:42%"></i></div><div style="display:flex;justify-content:space-between;font-size:13px;font-weight:800"><span style="color:var(--orange)">Bilal: 9,850</span><span>Hamza: 7,120</span></div><div class="vote-row" style="margin-top:12px"><button class="vote-btn o" onclick="vote('Bilal')">VOTE BILAL</button><button class="vote-btn b" onclick="vote('Hamza')">VOTE HAMZA</button></div><div class="gift-row"><div class="gift" onclick="sendGift('Fire',10)"><div>🔥</div>10 Coins</div><div class="gift" onclick="sendGift('Crown',100)"><div>👑</div>100 Coins</div><div class="gift" onclick="sendGift('Lion',500)"><div>🦁</div>500 Coins</div><div class="gift" onclick="sendGift('Diamond',1000)"><div>💎</div>1000 Coins</div></div></div>
-  <div class="card"><h3>START NEW BATTLE</h3><input class="input" id="oppName" placeholder="Enter Opponent Name..."><button class="btn-orange" onclick="startBattle()">SEND BATTLE CHALLENGE</button><button class="btn-outline" onclick="showToast('Photo Upload - Coming in App Version')">UPLOAD YOUR PHOTO</button></div>
+  <div class="card"><h3>START NEW BATTLE</h3><input class="input" id="oppName" placeholder="Enter Opponent Name..."><input class="input" id="myBattleName" placeholder="Your Name..."><button class="btn-orange" onclick="startBattle()">SEND BATTLE CHALLENGE</button><button class="btn-outline" onclick="showToast('Photo Upload - Coming in App Version')">UPLOAD YOUR PHOTO</button></div>
 </div>
 
 <div class="page" id="page-gang"><div class="card" style="text-align:center;background:linear-gradient(180deg,#2a1200,#0f0f0f);border-color:var(--orange)"><span class="live-badge">GANG WAR LIVE | 1,240 Watching</span><h3 style="margin-top:10px;font-size:20px">PHOENIX vs SHADOW</h3><p style="color:var(--muted);font-size:13px">Winning Gang Gets 5000 Coins Bonus!</p></div><div class="card"><div style="display:flex;justify-content:space-between"><b>PHOENIX - 18,450</b><b>SHADOW - 15,230</b></div><div class="bar" style="height:14px"><i class="a" style="width:55%"></i><i class="b" style="width:45%"></i></div><button class="btn-orange" onclick="sendGift('Gang Gift',100)">SEND GIFT TO YOUR GANG</button></div><div class="card"><h3>MY GANG - FIRE LEGENDS</h3><p style="color:var(--muted);font-size:13px">Members: 24/30 | Rank: #2 | Power: 98,500</p><button class="btn-outline" onclick="showToast('Gang Invite Link Copied!')">INVITE FRIENDS</button></div></div>
@@ -89,16 +104,16 @@ button{cursor:pointer;border:none;font-family:inherit} img{object-fit:cover}
 <div class="page" id="page-profile">
   <div class="profile-head"><img id="viewProfileImg" src="https://i.pravatar.cc/150?img=12"><h2 id="viewProfileName">Ahmed King <span style="color:#00e676;font-size:14px">✓</span></h2><p id="viewProfileId">@ahmedking | Mangla, Azad Kashmir | Level 18</p></div>
   <div class="stats"><div class="stat"><b id="viewLikes">1,240</b><span>Likes</span></div><div class="stat"><b id="viewFollowers">8,540</b><span>Followers</span></div><div class="stat"><b id="viewViews">25,300</b><span>Profile Views</span></div></div>
-  <div class="stats"><div class="stat"><b>156</b><span>Wins</span></div><div class="stat"><b>45.2k</b><span>Votes</span></div><div class="stat"><b id="profileCoins">1,240</b><span>Coins</span></div></div>
+  <div class="stats"><div class="stat"><b>156</b><span>Wins</span></div><div class="stat"><b>45.2k</b><span>Votes</span></div><div class="stat"><b id="profileCoins">0</b><span>Coins</span></div></div>
   <div class="card" style="display:flex;gap:8px"><button class="btn-orange" style="flex:1" onclick="likeCurrent()">LIKE ❤️</button><button class="btn-outline" style="flex:1;margin-top:8px" onclick="followCurrent()">FOLLOW +</button></div>
   <div class="card"><h3>BADGES</h3><p>King | Fire Star | Gold | Diamond | Gang Leader</p></div>
   <div class="section-title"><b>PHOTOS</b><span>+ Add</span></div>
   <div class="gallery"><img src="https://picsum.photos/300/300?1"><img src="https://picsum.photos/300/300?2"><img src="https://picsum.photos/300/300?3"><img src="https://picsum.photos/300/300?4"><img src="https://picsum.photos/300/300?5"><img src="https://picsum.photos/300/300?6"></div>
-  <div class="card"><button class="btn-orange" onclick="showPage('topup')">TOPUP COINS</button><button class="btn-outline" onclick="showToast('Settings - Full in App Version')">SETTINGS</button><button class="btn-outline" onclick="showToast('Logged Out')">LOGOUT</button></div>
+  <div class="card"><button class="btn-orange" onclick="showPage('topup')">TOPUP COINS</button><button class="btn-outline" onclick="showToast('Settings - Full in App Version')">SETTINGS</button><button class="btn-outline" onclick="doLogout()">LOGOUT</button></div>
 </div>
 
 <div class="page" id="page-topup">
-  <div class="card" style="text-align:center;border-color:var(--orange)"><div style="font-size:40px">🪙</div><h3>YOUR BALANCE</h3><div style="font-size:32px;font-weight:900;color:var(--gold)"><span id="topupBal">1,240</span> Coins</div><p style="color:var(--muted);font-size:13px">1 Coin = 1 Rs | Bonus on bigger pack!</p><p style="font-size:12px;color:var(--green);margin-top:6px">Your ID: <b id="myIdDisplay">guest123</b></p></div>
+  <div class="card" style="text-align:center;border-color:var(--orange)"><div style="font-size:40px">🪙</div><h3>YOUR BALANCE</h3><div style="font-size:32px;font-weight:900;color:var(--gold)"><span id="topupBal">0</span> Coins</div><p style="color:var(--muted);font-size:13px">1 Coin = 1 Rs | Bonus on bigger pack!</p><p style="font-size:12px;color:var(--green);margin-top:6px">Your ID: <b id="myIdDisplay">-</b></p><p style="font-size:12px;color:var(--muted)">Logged in as: <b id="myEmailDisplay">-</b></p></div>
   <div class="card"><h3>COIN PACKAGES - SELECT ONE</h3><div class="coin-grid">
     <div class="coin-pkg" onclick="selectPkg(this,100,100)"><div class="big">🪙</div><b>100 Coins</b><small>Starter</small><div class="price">Rs 100</div></div>
     <div class="coin-pkg active" onclick="selectPkg(this,500,450)"><span class="best">BEST SELLER</span><div class="big">🪙🪙</div><b>500 Coins</b><small>Save Rs 50</small><div class="price">Rs 450</div></div>
@@ -116,62 +131,207 @@ button{cursor:pointer;border:none;font-family:inherit} img{object-fit:cover}
 <div class="bottom-nav"><button class="nav-item active" onclick="showPage('home',this)"><div>🏠</div>Home</button><button class="nav-item" onclick="showPage('battle',this)"><div>⚔️</div>Battle</button><button class="nav-item" onclick="showPage('gang',this)"><div>🔥</div>Gang War</button><button class="nav-item" onclick="showPage('leader',this)"><div>🏆</div>Leaderboard</button><button class="nav-item" onclick="showPage('profile',this)"><div>👤</div>Profile</button></div>
 <div class="modal" id="giftModal"><div class="modal-box"><button class="close" onclick="closeModal()">✕</button><h3 id="giftTitle">Send Gift</h3><p id="giftDesc" style="color:var(--muted);margin:8px 0"></p><button class="btn-orange" onclick="confirmGift()">CONFIRM - SEND GIFT</button></div></div>
 
-<script>
-// ===== V2 FIXES =====
-// FIX 2: Profile Data Save in localStorage - Refresh pe gayab nahi hoga
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
+import { getDatabase, ref, push, onValue, update, get, set, remove } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-database.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyDFmiKA66UNpnXWOto_D89vCfDSUrm4jlE",
+  authDomain: "battle-king-1e932.firebaseapp.com",
+  projectId: "battle-king-1e932",
+  storageBucket: "battle-king-1e932.firebasestorage.app",
+  messagingSenderId: "409850841853",
+  appId: "1:409850841853:web:6ffbcdaaa196edb99a0c94",
+  measurementId: "G-PH3P82NCYV",
+  databaseURL: "https://battle-king-1e932-default-rtdb.firebaseio.com"
+};
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getDatabase(app);
+
+// STATE
+let coins = 0;
+let myId = 'guest123';
+let currentUser = null;
+let selectedCoins = 500, selectedPrice = 450, pendingGift = null, pendingPrice = 0, currentProfile = 'Ahmed King';
 let profileData = JSON.parse(localStorage.getItem('bk_profiles') || '{}');
 function saveProfiles(){ localStorage.setItem('bk_profiles', JSON.stringify(profileData)); }
-// FIX 1: User Coins per ID - Approve pe usi ID ko coins milenge
-let userCoinsMap = JSON.parse(localStorage.getItem('bk_userCoins') || '{}');
-let myId = localStorage.getItem('bk_myId') || 'guest123';
-let coins = userCoinsMap[myId] || 1240;
-function saveCoins(){ userCoinsMap[myId]=coins; localStorage.setItem('bk_userCoins', JSON.stringify(userCoinsMap)); }
-// FIX 3: Password Hidden - Hash check, seedha password code me nahi
 function hashPass(s){ let h=0; for(let i=0;i<s.length;i++){ h=(h*31 + s.charCodeAt(i))>>>0; } return h; }
-const ADMIN_HASH = 1568344495; // Hash of admin password
+const ADMIN_HASH = 1568344495;
 
-let selectedCoins=500, selectedPrice=450, pendingGift=null, pendingPrice=0, currentProfile='Ahmed King';
-function getProfile(name){ if(!profileData[name]){ profileData[name]={likes:Math.floor(Math.random()*2000)+500, followers:Math.floor(Math.random()*9000)+1000, views:Math.floor(Math.random()*20000)+5000, img:12}; saveProfiles(); } return profileData[name]; }
+function showToast(m){ const t=document.getElementById('toast'); t.textContent=m; t.style.display='block'; setTimeout(()=>t.style.display='none',2500); }
+window.showToast = showToast;
+
+// AUTH - REAL FIREBASE
+window.doSignup = async()=>{
+  const name=document.getElementById('authName').value.trim()||'Player';
+  const email=document.getElementById('authEmail').value.trim();
+  const pass=document.getElementById('authPass').value;
+  if(!email||!pass){ document.getElementById('authMsg').innerText='Email aur Password likho!'; return; }
+  if(pass.length<6){ document.getElementById('authMsg').innerText='Password kam se kam 6 letters ka ho!'; return; }
+  try{
+    const res=await createUserWithEmailAndPassword(auth,email,pass);
+    const uid=res.user.uid;
+    myId='BK'+uid.slice(0,6).toUpperCase();
+    await set(ref(db,'users/'+uid),{username:name,email:email,coins:100,myId:myId,likes:0,followers:0,views:0,createdAt:Date.now()});
+    localStorage.setItem('bk_myId',myId);
+    document.getElementById('authMsg').innerText='Signup Ho Gaya! 100 Coins Mil Gaye 👑';
+  }catch(e){ document.getElementById('authMsg').innerText=e.message.replace('Firebase: ',''); }
+};
+window.doLogin = async()=>{
+  const email=document.getElementById('authEmail').value.trim();
+  const pass=document.getElementById('authPass').value;
+  if(!email||!pass){ document.getElementById('authMsg').innerText='Email aur Password likho!'; return; }
+  try{ await signInWithEmailAndPassword(auth,email,pass); }
+  catch(e){ document.getElementById('authMsg').innerText=e.message.replace('Firebase: ',''); }
+};
+window.doLogout = async()=>{ await signOut(auth); showToast('Logged Out'); showPage('auth'); };
+
+onAuthStateChanged(auth, (user)=>{
+  currentUser=user;
+  if(user){
+    document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));
+    document.getElementById('page-home').classList.add('active');
+    document.getElementById('myEmailDisplay').textContent=user.email||'';
+    // Live coins sync
+    onValue(ref(db,'users/'+user.uid),(snap)=>{
+      const d=snap.val(); if(!d) return;
+      coins=d.coins||0; myId=d.myId||myId;
+      updateCoins();
+    });
+  } else {
+    document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));
+    document.getElementById('page-auth').classList.add('active');
+  }
+});
+async function saveCoinsToDB(){
+  if(!currentUser) return;
+  await update(ref(db,'users/'+currentUser.uid),{coins:coins});
+}
+
+// UI
 const users=[{n:'Ahmed King',v:'12,450',img:12},{n:'Ali',v:'9,200',img:5},{n:'Usman',v:'8,100',img:32},{n:'Bilal',v:'7,850',img:59},{n:'Hamza',v:'6,400',img:68},{n:'Zain',v:'5,900',img:11}];
+function getProfile(name){ if(!profileData[name]){ profileData[name]={likes:Math.floor(Math.random()*2000)+500, followers:Math.floor(Math.random()*9000)+1000, views:Math.floor(Math.random()*20000)+5000, img:12}; saveProfiles(); } return profileData[name]; }
 function renderLists(){
-  document.getElementById('trending').innerHTML=users.map((u,i)=>{let p=getProfile(u.n); return `<div class="trend"><div class="rank">${i+1}</div><img src="https://i.pravatar.cc/100?img=${u.img}" onclick="event.stopPropagation();openProfile('${u.n}')"><div onclick="openProfile('${u.n}')" style="flex:1"><b>${u.n}</b><br><small style="color:var(--muted)">${u.v} Votes | ${p.likes} Likes | ${p.followers} Followers</small></div><button class="like-btn" onclick="event.stopPropagation();likeUser('${u.n}')">Like ${p.likes}</button><button class="follow" onclick="event.stopPropagation();followUser('${u.n}')">Follow</button></div>`}).join('');
-  document.getElementById('leaderList').innerHTML=users.map((u,i)=>{let p=getProfile(u.n); return `<div class="trend" onclick="openProfile('${u.n}')"><div class="rank">#${i+1}</div><img src="https://i.pravatar.cc/100?img=${u.img}"><div><b>${u.n}</b><br><small style="color:var(--muted)">Level ${15-i} | ${u.v} Votes | ${p.followers} Followers | ${p.views} Views</small></div><b style="color:var(--gold);margin-left:auto">${u.v}</b></div>`}).join('');
+  const tEl=document.getElementById('trending'); if(tEl) tEl.innerHTML=users.map((u,i)=>{let p=getProfile(u.n); return `<div class="trend"><div class="rank">${i+1}</div><img src="https://i.pravatar.cc/100?img=${u.img}" onclick="event.stopPropagation();openProfile('${u.n}')"><div onclick="openProfile('${u.n}')" style="flex:1"><b>${u.n}</b><br><small style="color:var(--muted)">${u.v} Votes | ${p.likes} Likes | ${p.followers} Followers</small></div><button class="like-btn" onclick="event.stopPropagation();likeUser('${u.n}')">Like ${p.likes}</button><button class="follow" onclick="event.stopPropagation();followUser('${u.n}')">Follow</button></div>`}).join('');
+  const lEl=document.getElementById('leaderList'); if(lEl) lEl.innerHTML=users.map((u,i)=>{let p=getProfile(u.n); return `<div class="trend" onclick="openProfile('${u.n}')"><div class="rank">#${i+1}</div><img src="https://i.pravatar.cc/100?img=${u.img}"><div><b>${u.n}</b><br><small style="color:var(--muted)">Level ${15-i} | ${u.v} Votes | ${p.followers} Followers | ${p.views} Views</small></div><b style="color:var(--gold);margin-left:auto">${u.v}</b></div>`}).join('');
 }
-function showPage(p,el){ document.querySelectorAll('.page').forEach(x=>x.classList.remove('active')); document.getElementById('page-'+p).classList.add('active'); document.querySelectorAll('.nav-item').forEach(x=>x.classList.remove('active')); if(el) el.classList.add('active'); else {const m={home:0,battle:1,gang:2,leader:3,profile:4,topup:4,admin:4}; if(m[p]!==undefined) document.querySelectorAll('.nav-item')[m[p]].classList.add('active');} window.scrollTo({top:0,behavior:'smooth'}); }
-function showToast(m){const t=document.getElementById('toast');t.textContent=m;t.style.display='block';setTimeout(()=>t.style.display='none',2500)}
-function updateCoins(){ document.getElementById('coinBal').textContent=coins.toLocaleString(); document.getElementById('topupBal').textContent=coins.toLocaleString(); document.getElementById('profileCoins').textContent=coins.toLocaleString(); document.getElementById('myIdDisplay').textContent=myId; saveCoins(); }
-function vote(name){coins+=5;updateCoins();showToast(name+' Got Your Vote! +5 Coins Bonus')}
-function sendGift(name,price){if(coins<price){showToast('Not Enough Coins! Please Topup');showPage('topup');return} pendingGift=name;pendingPrice=price;document.getElementById('giftTitle').textContent=name+' Gift';document.getElementById('giftDesc').textContent=`${name} - ${price} Coins | Balance: ${coins} Coins`;document.getElementById('giftModal').classList.add('show')}
-function confirmGift(){coins-=pendingPrice;updateCoins();closeModal();showToast(pendingGift+' Gift Sent Successfully!')}
-function closeModal(){document.getElementById('giftModal').classList.remove('show')}
-function startBattle(){const n=document.getElementById('oppName').value.trim();if(!n){showToast('Please Enter Opponent Name First');return}showToast('Challenge Sent To '+n);document.getElementById('oppName').value=''}
-function selectPkg(el,c,p){document.querySelectorAll('.coin-pkg').forEach(x=>x.classList.remove('active'));el.classList.add('active');selectedCoins=c;selectedPrice=p;document.getElementById('buyLabel').textContent=`${c} Coins - Rs ${p}`}
-function copyNumber(){navigator.clipboard.writeText('03430864009');showToast('Number Copied: 03430864009')}
-function submitTopup(){
-  let id=document.getElementById('topupId').value.trim(); let file=document.getElementById('topupShot').files[0];
-  if(!id){showToast('Please Enter Your ID');return} if(!file){showToast('Please Upload Payment Screenshot');return}
-  myId=id; localStorage.setItem('bk_myId', myId); if(!userCoinsMap[myId]) userCoinsMap[myId]=coins; saveCoins();
-  let reader=new FileReader(); reader.onload=function(e){ let reqs=JSON.parse(localStorage.getItem('topupRequests')||'[]'); reqs.push({id:id, coins:selectedCoins, price:selectedPrice, shot:e.target.result, status:'Pending', time:new Date().toLocaleString()}); localStorage.setItem('topupRequests',JSON.stringify(reqs)); showToast('Request Sent! Wait For Admin Approval'); document.getElementById('topupId').value=''; document.getElementById('topupShot').value=''; document.getElementById('shotPreview').innerHTML=''; updateCoins(); }; reader.readAsDataURL(file);
-}
-function openProfile(name){ currentProfile=name; let p=getProfile(name); p.views++; saveProfiles(); document.getElementById('viewProfileName').textContent=name; document.getElementById('viewProfileId').textContent='@'+name.toLowerCase().replace(/ /g,'')+' | Mangla, Azad Kashmir | Level 18'; document.getElementById('viewLikes').textContent=p.likes.toLocaleString(); document.getElementById('viewFollowers').textContent=p.followers.toLocaleString(); document.getElementById('viewViews').textContent=p.views.toLocaleString(); showPage('profile'); }
-function likeUser(name){let p=getProfile(name); p.likes++; saveProfiles(); renderLists(); showToast('You Liked '+name)}
-function followUser(name){let p=getProfile(name); p.followers++; saveProfiles(); renderLists(); showToast('You Followed '+name)}
-function likeCurrent(){let p=getProfile(currentProfile); p.likes++; saveProfiles(); document.getElementById('viewLikes').textContent=p.likes.toLocaleString(); renderLists(); showToast('Liked '+currentProfile)}
-function followCurrent(){let p=getProfile(currentProfile); p.followers++; saveProfiles(); document.getElementById('viewFollowers').textContent=p.followers.toLocaleString(); renderLists(); showToast('Followed '+currentProfile)}
+window.showPage=function(p,el){
+  if(!currentUser && p!=='auth'){ showToast('Pehle Login / Signup karo!'); p='auth'; }
+  document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));
+  const target=document.getElementById('page-'+p); if(target) target.classList.add('active');
+  document.querySelectorAll('.nav-item').forEach(x=>x.classList.remove('active'));
+  if(el) el.classList.add('active');
+  else { const m={home:0,battle:1,gang:2,leader:3,profile:4,topup:4,admin:4,auth:0}; if(m[p]!==undefined) { const nav=document.querySelectorAll('.nav-item'); if(nav[m[p]]) nav[m[p]].classList.add('active'); } }
+  window.scrollTo({top:0,behavior:'smooth'});
+};
+function updateCoins(){ const cEl=document.getElementById('coinBal'); if(cEl) cEl.textContent=coins.toLocaleString(); const tEl=document.getElementById('topupBal'); if(tEl) tEl.textContent=coins.toLocaleString(); const pEl=document.getElementById('profileCoins'); if(pEl) pEl.textContent=coins.toLocaleString(); const idEl=document.getElementById('myIdDisplay'); if(idEl) idEl.textContent=myId; const topId=document.getElementById('topupId'); if(topId && !topId.value) topId.value=myId; }
+window.updateCoins=updateCoins;
+
+// VOTE + GIFT - REAL
+window.vote=async(name)=>{
+  if(!currentUser){ showToast('Pehle Login karo!'); showPage('auth'); return; }
+  coins+=5; updateCoins(); await saveCoinsToDB();
+  // Save vote count in Firebase
+  try{ const r=ref(db,'votes/'+name.replace(/[^a-zA-Z0-9]/g,'_')); const s=await get(r); await set(r,{count:(s.val()?.count||0)+1, name:name}); }catch(e){}
+  showToast(name+' Got Your Vote! +5 Coins Bonus');
+};
+window.sendGift=function(name,price){
+  if(!currentUser){ showToast('Pehle Login karo!'); showPage('auth'); return; }
+  if(coins<price){ showToast('Not Enough Coins! Please Topup'); showPage('topup'); return; }
+  pendingGift=name; pendingPrice=price;
+  document.getElementById('giftTitle').textContent=name+' Gift';
+  document.getElementById('giftDesc').textContent=`${name} - ${price} Coins | Balance: ${coins} Coins`;
+  document.getElementById('giftModal').classList.add('show');
+};
+window.confirmGift=async()=>{
+  coins-=pendingPrice; updateCoins(); await saveCoinsToDB(); closeModal(); showToast(pendingGift+' Gift Sent Successfully!');
+};
+window.closeModal=function(){ document.getElementById('giftModal').classList.remove('show'); };
+window.startBattle=async()=>{
+  const opp=document.getElementById('oppName').value.trim();
+  const me=document.getElementById('myBattleName').value.trim()||myId;
+  if(!opp){ showToast('Please Enter Opponent Name First'); return; }
+  try{ await push(ref(db,'battles'),{playerA:me,playerB:opp,votesA:0,votesB:0,createdAt:Date.now(),status:'live'}); }catch(e){}
+  showToast('Challenge Sent To '+opp); document.getElementById('oppName').value='';
+};
+// Live battles from Firebase
+onValue(ref(db,'battles'),(snap)=>{
+  const box=document.getElementById('liveBattles'); if(!box) return;
+  const data=snap.val(); if(!data){ box.innerHTML=''; return; }
+  box.innerHTML=Object.entries(data).reverse().slice(0,5).map(([id,bt])=>{
+    const total=(bt.votesA+bt.votesB)||1; const pa=Math.round(bt.votesA/total*100);
+    return `<div class="battle-card"><div class="vs-row"><div style="text-align:center;flex:1"><img src="https://i.pravatar.cc/150?img=13"><div class="name">${bt.playerA}</div><small>${bt.votesA} Votes</small></div><div class="vs-circle">VS</div><div style="text-align:center;flex:1"><img src="https://i.pravatar.cc/150?img=32"><div class="name">${bt.playerB}</div><small>${bt.votesB} Votes</small></div></div><div class="bar"><i class="a" style="width:${pa}%"></i><i class="b" style="width:${100-pa}%"></i></div><div class="vote-row"><button class="vote-btn o" onclick="voteBattle('${id}','A')">VOTE ${bt.playerA}</button><button class="vote-btn b" onclick="voteBattle('${id}','B')">VOTE ${bt.playerB}</button></div></div>`;
+  }).join('');
+});
+window.voteBattle=async(id,side)=>{
+  if(!currentUser){ showToast('Pehle Login karo!'); return; }
+  const field=side==='A'?'votesA':'votesB';
+  const r=ref(db,'battles/'+id+'/'+field); const s=await get(r); await set(r,(s.val()||0)+1);
+  coins+=5; updateCoins(); await saveCoinsToDB(); showToast('Vote Done! +5 Coins');
+};
+window.selectPkg=function(el,c,p){ document.querySelectorAll('.coin-pkg').forEach(x=>x.classList.remove('active')); el.classList.add('active'); selectedCoins=c; selectedPrice=p; document.getElementById('buyLabel').textContent=`${c} Coins - Rs ${p}`; };
+window.copyNumber=function(){ if(navigator.clipboard) navigator.clipboard.writeText('03430864009'); showToast('Number Copied: 03430864009'); };
+window.submitTopup=async()=>{
+  let id=document.getElementById('topupId').value.trim()||myId;
+  let file=document.getElementById('topupShot').files[0];
+  if(!id){ showToast('Please Enter Your ID'); return; }
+  if(!file){ showToast('Please Upload Payment Screenshot'); return; }
+  let reader=new FileReader(); reader.onload=async function(e){
+    try{ await push(ref(db,'topupRequests'),{id:id, uid:currentUser?currentUser.uid:'', coins:selectedCoins, price:selectedPrice, shot:e.target.result, status:'Pending', time:new Date().toLocaleString()}); }catch(err){ showToast('Error: '+err.message); return; }
+    showToast('Request Sent! Wait For Admin Approval');
+    document.getElementById('topupId').value=''; document.getElementById('topupShot').value=''; document.getElementById('shotPreview').innerHTML='';
+  }; reader.readAsDataURL(file);
+};
+window.openProfile=function(name){
+  currentProfile=name; let p=getProfile(name); p.views++; saveProfiles();
+  document.getElementById('viewProfileName').innerHTML=name+' <span style="color:#00e676;font-size:14px">✓</span>';
+  document.getElementById('viewProfileId').textContent='@'+name.toLowerCase().replace(/ /g,'')+' | Mangla, Azad Kashmir | Level 18';
+  document.getElementById('viewLikes').textContent=p.likes.toLocaleString();
+  document.getElementById('viewFollowers').textContent=p.followers.toLocaleString();
+  document.getElementById('viewViews').textContent=p.views.toLocaleString();
+  showPage('profile');
+};
+window.likeUser=function(name){ let p=getProfile(name); p.likes++; saveProfiles(); renderLists(); showToast('You Liked '+name); };
+window.followUser=function(name){ let p=getProfile(name); p.followers++; saveProfiles(); renderLists(); showToast('You Followed '+name); };
+window.likeCurrent=function(){ let p=getProfile(currentProfile); p.likes++; saveProfiles(); document.getElementById('viewLikes').textContent=p.likes.toLocaleString(); renderLists(); showToast('Liked '+currentProfile); };
+window.followCurrent=function(){ let p=getProfile(currentProfile); p.followers++; saveProfiles(); document.getElementById('viewFollowers').textContent=p.followers.toLocaleString(); renderLists(); showToast('Followed '+currentProfile); };
 let secretClicks=0;
 document.getElementById('secretLogo').addEventListener('click',()=>{ secretClicks++; if(secretClicks>=13){ secretClicks=0; showPage('admin'); showToast('Admin Login'); } });
-function checkAdmin(){ if(hashPass(document.getElementById('adminPass').value)===ADMIN_HASH){ document.getElementById('adminLoginBox').style.display='none'; document.getElementById('adminContent').style.display='block'; loadAdmin(); } else { showToast('Wrong Password'); } }
-function loadAdmin(){
-  let reqs=JSON.parse(localStorage.getItem('topupRequests')||'[]');
+window.checkAdmin=function(){
+  if(hashPass(document.getElementById('adminPass').value)===ADMIN_HASH){
+    document.getElementById('adminLoginBox').style.display='none';
+    document.getElementById('adminContent').style.display='block';
+    loadAdmin();
+  } else { showToast('Wrong Password'); }
+};
+async function loadAdmin(){
+  const snap=await get(ref(db,'topupRequests'));
+  const reqsData=snap.val()||{};
+  const reqs=Object.entries(reqsData);
   if(reqs.length===0) document.getElementById('adminRequests').innerHTML='<p style="color:var(--muted)">No Topup Requests Yet</p>';
-  else document.getElementById('adminRequests').innerHTML=reqs.map((r,i)=>`<div class="admin-req"><b>ID: ${r.id}</b><br>Coins: ${r.coins} | Price: Rs ${r.price} | Status: ${r.status} | ${r.time}<br>Current Balance of ${r.id}: ${(userCoinsMap[r.id]||0)} Coins<img src="${r.shot}"><div style="display:flex;gap:8px;margin-top:8px"><button class="btn-orange" style="padding:10px" onclick="approveReq(${i})">APPROVE</button><button class="btn-outline" style="padding:10px;margin-top:8px" onclick="rejectReq(${i})">REJECT</button></div></div>`).join('');
-  let html=''; for(let k in userCoinsMap){ html+=`<p>${k} - Balance: ${userCoinsMap[k]} Coins</p>`; } document.getElementById('adminUsers').innerHTML=html||'<p style="color:var(--muted)">No Users Yet</p>';
+  else document.getElementById('adminRequests').innerHTML=reqs.map(([key,r])=>`<div class="admin-req"><b>ID: ${r.id}</b><br>Coins: ${r.coins} | Price: Rs ${r.price} | Status: ${r.status} | ${r.time}<br><img src="${r.shot}"><div style="display:flex;gap:8px;margin-top:8px"><button class="btn-orange" style="padding:10px" onclick="approveReq('${key}')">APPROVE</button><button class="btn-outline" style="padding:10px;margin-top:8px" onclick="rejectReq('${key}')">REJECT</button></div></div>`).join('');
+  const usnap=await get(ref(db,'users'));
+  const udata=usnap.val()||{};
+  let html=''; for(let k in udata){ html+=`<p>${udata[k].username||''} (${udata[k].myId||k}) - Balance: ${udata[k].coins||0} Coins - ${udata[k].email||''}</p>`; }
+  document.getElementById('adminUsers').innerHTML=html||'<p style="color:var(--muted)">No Users Yet</p>';
 }
-function approveReq(i){ let reqs=JSON.parse(localStorage.getItem('topupRequests')||'[]'); if(reqs[i].status==='Approved'){showToast('Already Approved');return} reqs[i].status='Approved'; localStorage.setItem('topupRequests',JSON.stringify(reqs)); userCoinsMap[reqs[i].id]=(userCoinsMap[reqs[i].id]||0)+reqs[i].coins; localStorage.setItem('bk_userCoins',JSON.stringify(userCoinsMap)); if(reqs[i].id===myId){ coins=userCoinsMap[myId]; updateCoins(); } loadAdmin(); showToast('Approved! '+reqs[i].coins+' Coins Added To '+reqs[i].id); }
-function rejectReq(i){ let reqs=JSON.parse(localStorage.getItem('topupRequests')||'[]'); reqs[i].status='Rejected'; localStorage.setItem('topupRequests',JSON.stringify(reqs)); loadAdmin(); showToast('Request Rejected'); }
-document.getElementById('topupShot').addEventListener('change',function(e){let f=e.target.files[0]; if(f){let r=new FileReader(); r.onload=(ev)=>{document.getElementById('shotPreview').innerHTML=`<img src="${ev.target.result}" style="width:100%;border-radius:12px;margin-top:8px">`}; r.readAsDataURL(f)}});
-document.getElementById('giftModal').addEventListener('click',e=>{if(e.target.id==='giftModal')closeModal()});
-renderLists();updateCoins();
+window.approveReq=async(key)=>{
+  const snap=await get(ref(db,'topupRequests/'+key)); const r=snap.val(); if(!r) return;
+  if(r.status==='Approved'){ showToast('Already Approved'); return; }
+  await update(ref(db,'topupRequests/'+key),{status:'Approved'});
+  if(r.uid){
+    const usnap=await get(ref(db,'users/'+r.uid)); const oldCoins=usnap.val()?.coins||0;
+    await update(ref(db,'users/'+r.uid),{coins:oldCoins+r.coins});
+  }
+  loadAdmin(); showToast('Approved! '+r.coins+' Coins Added To '+r.id);
+};
+window.rejectReq=async(key)=>{ await update(ref(db,'topupRequests/'+key),{status:'Rejected'}); loadAdmin(); showToast('Request Rejected'); };
+const shotInput=document.getElementById('topupShot');
+if(shotInput) shotInput.addEventListener('change',function(e){ let f=e.target.files[0]; if(f){ let r=new FileReader(); r.onload=(ev)=>{ document.getElementById('shotPreview').innerHTML=`<img src="${ev.target.result}" style="width:100%;border-radius:12px;margin-top:8px">`; }; r.readAsDataURL(f); } });
+document.getElementById('giftModal').addEventListener('click',e=>{ if(e.target.id==='giftModal') closeModal(); });
+renderLists(); updateCoins();
 </script>
 </body>
 </html>
