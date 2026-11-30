@@ -5,187 +5,223 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>BATTLE KING</title>
 <style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
-body{background:#000;color:#fff;max-width:480px;margin:0 auto;min-height:100vh}
-.top{position:sticky;top:0;background:#000;border-bottom:2px solid #FFD700;padding:12px;display:flex;justify-content:space-between;align-items:center;z-index:10}
-.logo{color:#FFD700;font-weight:900;font-size:20px}
-.coins{background:#111;border:1px solid #FFD700;color:#FFD700;padding:6px 10px;border-radius:20px;font-weight:bold;cursor:pointer;font-size:13px}
-.page{display:none;padding:15px;padding-bottom:120px}
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Arial,sans-serif}
+body{background:#0A0A0A;color:#F5F5F5;max-width:480px;margin:0 auto;min-height:100vh;padding-bottom:90px}
+.top{position:sticky;top:0;background:rgba(10,10,10,.96);backdrop-filter:blur(10px);padding:12px 14px;display:flex;justify-content:space-between;align-items:center;z-index:20;border-bottom:1px solid #2A2110}
+.top.hidden,.nav.hidden{display:none!important}
+.logo{font-weight:900;font-size:19px;letter-spacing:.5px;background:linear-gradient(90deg,#D4AF37,#F5D67B,#B8860B);-webkit-background-clip:text;-webkit-text-fill-color:transparent;cursor:pointer;user-select:none}
+.top-right{display:flex;gap:8px;align-items:center}
+.bell{width:36px;height:36px;border-radius:50%;background:#171717;border:1px solid #2A2110;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:16px;position:relative}
+.bell b{position:absolute;top:2px;right:2px;background:#D4AF37;color:#000;font-size:9px;width:15px;height:15px;border-radius:50%;display:flex;align-items:center;justify-content:center}
+.coins{background:linear-gradient(90deg,#D4AF37,#F5D67B);color:#111;padding:7px 12px;border-radius:20px;font-weight:800;cursor:pointer;font-size:13px;border:none}
+.page{display:none;padding:14px}
 .page.active{display:block}
-.card{background:#0a0a0a;border:1px solid #FFD700;border-radius:15px;padding:15px;margin-bottom:15px}
-.gold{color:#FFD700}
-.btn{background:#FFD700;color:#000;border:none;padding:13px;width:100%;border-radius:12px;font-weight:900;font-size:16px;cursor:pointer;margin-top:10px}
-.btn2{background:#111;color:#FFD700;border:1px solid #FFD700;padding:11px;width:100%;border-radius:12px;font-weight:bold;cursor:pointer;margin-top:8px}
-input{width:100%;background:#111;border:1px solid #FFD700;color:#fff;padding:12px;border-radius:10px;margin-top:8px;outline:none}
-.battle{display:flex;align-items:center;justify-content:space-between;gap:10px;text-align:center}
-.battle img{width:85px;height:85px;object-fit:cover;border-radius:50%;border:3px solid #FFD700}
-.vs{background:#FFD700;color:#000;width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900;flex-shrink:0}
-.bar{height:10px;background:#222;border-radius:10px;overflow:hidden;display:flex;margin:10px 0}
-.bar div:first-child{background:#FFD700}
-.bar div:last-child{background:#555}
-.nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:480px;background:#000;border-top:2px solid #FFD700;display:flex;justify-content:space-around;padding:8px 0;z-index:10;overflow-x:auto}
-.nav button{background:none;border:none;color:#888;font-size:11px;cursor:pointer;min-width:55px}
-.nav button.on{color:#FFD700;font-weight:bold}
-.podium{display:flex;align-items:flex-end;justify-content:center;gap:8px;margin:15px 0}
-.podium div{text-align:center;background:#111;border:1px solid #FFD700;border-radius:10px;padding:10px;width:30%}
-.podium img{width:55px;height:55px;border-radius:50%;border:2px solid #FFD700;object-fit:cover}
-.profilePic{width:120px;height:120px;border-radius:50%;border:4px solid #FFD700;object-fit:cover;display:block;margin:10px auto}
+.card{background:#141414;border:1px solid #26201A;border-radius:18px;padding:15px;margin-bottom:13px}
+.gold{color:#E8C86A}
+.gold-grad{background:linear-gradient(90deg,#D4AF37,#F5D67B,#B8860B);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.btn{background:linear-gradient(90deg,#D4AF37,#F5D67B);color:#111;border:none;padding:13px;width:100%;border-radius:13px;font-weight:900;font-size:15px;cursor:pointer;margin-top:10px}
+.btn2{background:#1C1C1C;color:#E8C86A;border:1px solid #2E2719;padding:11px;width:100%;border-radius:13px;font-weight:700;cursor:pointer;margin-top:8px}
+.btnRed{background:#2A1414;color:#FF8A8A;border:1px solid #5A1A1A;padding:10px;width:100%;border-radius:12px;font-weight:700;cursor:pointer;margin-top:8px}
+input,select{width:100%;background:#1A1A1A;border:1px solid #2A2110;color:#fff;padding:12px;border-radius:11px;margin-top:8px;outline:none;font-size:14px}
+input:focus,select:focus{border-color:#D4AF37}
+.battle{display:flex;align-items:center;justify-content:space-between;gap:8px;text-align:center}
+.battle img{width:88px;height:88px;object-fit:cover;border-radius:50%;border:3px solid #D4AF37}
+.vs{background:linear-gradient(135deg,#D4AF37,#F5D67B);color:#111;width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900;flex-shrink:0;box-shadow:0 0 18px rgba(212,175,55,.4)}
+.bar{height:9px;background:#262626;border-radius:20px;overflow:hidden;display:flex;margin:12px 0}
+.bar div:first-child{background:linear-gradient(90deg,#D4AF37,#F5D67B)}
+.bar div:last-child{background:#3A3A3A}
+.nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:480px;background:#0F0F0F;border-top:1px solid #26201A;display:flex;justify-content:space-around;padding:8px 0 10px;z-index:30}
+.nav button{background:none;border:none;color:#8A8A8A;font-size:11px;cursor:pointer;min-width:60px;line-height:1.3}
+.nav button.on{color:#E8C86A;font-weight:800}
+.nav .create{width:54px;height:54px;border-radius:50%;background:linear-gradient(135deg,#D4AF37,#F5D67B);color:#111;font-size:24px;font-weight:900;margin-top:-26px;box-shadow:0 8px 20px rgba(212,175,55,.5);border:4px solid #0A0A0A;min-width:54px}
+.podium{display:flex;align-items:flex-end;justify-content:center;gap:8px;margin:16px 0}
+.podium div{text-align:center;background:#161616;border:1px solid #26201A;border-radius:14px;padding:10px;width:32%}
+.podium div:nth-child(2){background:linear-gradient(180deg,#2A2110,#161616);border-color:#D4AF37;padding-top:14px}
+.podium img{width:56px;height:56px;border-radius:50%;border:2px solid #D4AF37;object-fit:cover}
+.profilePic{width:118px;height:118px;border-radius:50%;border:3px solid #D4AF37;object-fit:cover;display:block;margin:8px auto;box-shadow:0 0 25px rgba(212,175,55,.35)}
 .center{text-align:center}
-.small{font-size:13px;color:#aaa}
+.small{font-size:12.5px;color:#9A9A9A;line-height:1.5}
+.stories{display:flex;gap:11px;overflow-x:auto;padding:4px 2px 10px}
+.stories div{text-align:center;flex-shrink:0;font-size:11px}
+.stories img{width:58px;height:58px;border-radius:50%;border:2px solid #D4AF37;object-fit:cover;padding:2px;background:#141414}
+.toast{position:fixed;bottom:90px;left:50%;transform:translateX(-50%);background:#F5D67B;color:#111;padding:11px 16px;border-radius:30px;font-weight:700;font-size:13px;z-index:999;box-shadow:0 10px 30px rgba(0,0,0,.5);display:none;max-width:90%;text-align:center}
+.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.94);z-index:99;padding:16px;overflow-y:auto}
+.chip{display:inline-block;background:#1E1E1E;border:1px solid #2A2110;padding:6px 10px;border-radius:20px;font-size:12px;margin:3px 2px}
+.row{display:flex;gap:8px}
+.row>*{flex:1}
+h3{font-size:17px;margin-bottom:2px}
+.adminHead{background:linear-gradient(90deg,#D4AF37,#F5D67B);color:#111;padding:14px;border-radius:14px;text-align:center;font-weight:900}
 </style>
 </head>
 <body>
-<div class="top"><div class="logo">👑 BATTLE KING</div><div class="coins" onclick="show('topup')">🪙 <span id="myCoins">100</span> TOPUP</div></div>
+<div class="top hidden" id="topBar"><div class="logo" onclick="logoClick()">👑 BATTLE KING</div><div class="top-right"><div class="bell" onclick="openModal('notiModal')">🔔<b>3</b></div><button class="coins" onclick="openModal('topupModal')">🪙 <span id="myCoins">100</span> TOPUP</button></div></div>
 
 <div id="auth" class="page active">
-<div class="center"><h1 class="gold">BATTLE KING</h1><p class="small">PHOTO CHALLENGE APP</p></div>
+<div class="center" style="padding:28px 0 12px"><div style="font-size:52px">👑</div><h1 class="gold-grad" style="font-size:32px;cursor:pointer" onclick="logoClick()">BATTLE KING</h1><p class="small">PHOTO CHALLENGE APP • 1v1 + GANG WAR</p></div>
 <div class="card"><h3 id="authTitle">LOGIN</h3>
-<input id="aName" placeholder="Name"><input id="aPass" type="password" placeholder="Password"><input id="aPhoto" placeholder="Photo URL"><input type="file" id="aFile" accept="image/*">
-<button class="btn" onclick="doAuth()">ENTER APP</button><button class="btn2" onclick="toggleAuth()">Signup / Login Badlo</button>
-<button class="btn2" onclick="alert('Forgot Password - WhatsApp Pe Help')">Forgot Password</button></div></div>
+<input id="aName" placeholder="Name *"><input id="aPass" type="password" placeholder="Password *"><input id="aPhoto" placeholder="Photo URL (Optional)"><input type="file" id="aFile" accept="image/*">
+<button class="btn" onclick="doAuth()">ENTER APP →</button><button class="btn2" onclick="toggleAuth()">Switch Signup / Login</button><button class="btn2" onclick="toast('Help - Contact On WhatsApp')">Forgot Password ?</button>
+<p class="small center" style="margin-top:10px">Match FREE • Vote FREE 1 + Paid Unlimited<br>Winner 100 Coins • Loser 10 Coins</p></div></div>
 
 <div id="home" class="page">
-<div class="card center"><h3 class="gold">🔥 LIVE BATTLES 🔥</h3><p class="small">Match 12 Hours Ka - Photo Lock Hai</p></div>
+<div class="stories"><div><img src="https://i.pravatar.cc/100?img=5" onclick="toast('Story - 24 Hours')"><br>You</div><div><img src="https://i.pravatar.cc/100?img=12"><br>Ali</div><div><img src="https://i.pravatar.cc/100?img=32"><br>Usman</div><div><img src="https://i.pravatar.cc/100?img=33"><br>Zain</div><div><img src="https://i.pravatar.cc/100?img=68"><br>Ahmed</div></div>
+<div class="card center"><h3 class="gold">🔥 LIVE BATTLES</h3><p class="small">Match 12 Hours • Photo Locked • Vote Is Secret</p></div>
 <div id="battleList"></div>
-<div class="card"><h3>Create Battle</h3><input id="oppName" placeholder="Opponent Ka Naam"><input id="oppPhoto" placeholder="Opponent Photo URL"><button class="btn" onclick="createBattle()">CREATE BATTLE</button><p class="small">Match Photo Pakki - Cancel Nahi Hoga</p></div>
+<div class="card" id="createCard"><h3>⚔️ Create Battle</h3><input id="oppName" placeholder="Opponent Name *"><input id="oppPhoto" placeholder="Opponent Photo URL (Optional)"><button class="btn" onclick="createBattle()">CREATE BATTLE</button><p class="small">Match Photo Is Locked - Cannot Cancel</p></div>
 </div>
 
 <div id="leader" class="page">
-<h3 class="gold center">🏆 LEADERBOARD - TOP 100</h3>
-<div class="podium"><div><img src="https://i.pravatar.cc/100?img=12"><br>Ali<br>980</div><div><img src="https://i.pravatar.cc/100?img=5"><br>👑 Hamza<br>1250</div><div><img src="https://i.pravatar.cc/100?img=32"><br>Usman<br>870</div></div>
+<h3 class="gold center">🏆 LEADERBOARD - TOP 100</h3><p class="small center">Updates Daily At 12:00 AM</p>
+<div class="podium"><div><img src="https://i.pravatar.cc/100?img=12"><br>Ali<br><b class="gold">980</b><br><small>2nd</small></div><div><img src="https://i.pravatar.cc/100?img=5"><br>👑 Hamza<br><b class="gold">1250</b><br><small>BATTLE KING</small></div><div><img src="https://i.pravatar.cc/100?img=32"><br>Usman<br><b class="gold">870</b><br><small>3rd</small></div></div>
 <div class="card"><b class="gold">YOU #23</b> - <span id="myNameShow">You</span> - <span id="myVotes">120</span> Votes - <span id="myWins">2</span> Wins</div>
-<div class="card">4. Ahmed - 800<br>5. Bilal - 750<br>6. Zain - 700<br><small>Leaderboard Roz Raat 12 Baje Update</small></div></div>
+<div class="card">4. Ahmed - 800 Votes<br>5. Bilal - 750 Votes<br>6. Zain - 700 Votes<br>7. Ayesha - 680 Votes<br><small>Top 100 Shows Name + Photo + Votes + Wins</small></div>
+<div class="card center"><h3>👑 KING OF THE DAY</h3><img src="https://i.pravatar.cc/100?img=5" style="width:70px;height:70px;border-radius:50%;border:3px solid #D4AF37;margin:8px"><br><b>Hamza</b><br><span class="small">Only Crown + Badge - No Extra Coins</span></div></div>
 
-<div id="topup" class="page">
-<h3 class="gold">TOPUP - Easypaisa Only</h3>
-<div class="card"><b>Easypaisa: 0345-XXXXXXX</b><br><small>Naam: BATTLE KING</small><br><button class="btn2" onclick="copyNum()">COPY NUMBER</button><p class="small">1 Coin = 1 PKR - Screenshot Upload Karo - Pending Likha Hoga</p></div>
-<div id="plans"></div>
-<div class="card"><h4>Upload Screenshot</h4><input type="file"><button class="btn" onclick="alert('Pending - Admin Approve Karega Tab Coins Milenge')">SUBMIT SCREENSHOT</button></div></div>
-
-<div id="profile" class="page">
-<img id="pPic" class="profilePic" src="https://i.pravatar.cc/200?img=5">
-<h2 class="center gold" id="pName">Your Name</h2><p class="center small" id="pBio">Bio Yahan Hoga</p>
-<div class="card center"><b>0 Followers</b> | <b>0 Following</b> | <b><span id="wCount">2</span> Wins</b><br><span class="gold">👑 BATTLE KING BADGE</span></div>
-<input id="newBio" placeholder="Naya Bio Likho"><button class="btn2" onclick="saveBio()">BIO CHANGE KARO</button>
-<button class="btn" onclick="show('story')">+ ADD STORY - 24 Hours</button>
-<button class="btn2" onclick="logout()">LOGOUT</button></div>
-
-<div class="nav">
-<button class="on" onclick="show('home',this)">🏠<br>HOME</button>
-<button onclick="show('leader',this)">🏆<br>LEADER</button>
-<button onclick="show('gang',this)">⚔️<br>GANG</button>
-<button onclick="show('chat',this)">💬<br>CHAT</button>
-<button onclick="show('story',this)">📸<br>STORY</button>
-<button onclick="show('noti',this)">🔔<br>NOTI</button>
-<button onclick="show('topup',this)">🪙<br>TOPUP</button>
-<button onclick="show('profile',this)">👤<br>PROFILE</button>
-</div>
-<script>
-let coins=100, isLogin=true, myName="You", myVotes=120, myWins=2;
-let battles=[
-{name1:"Hamza",photo1:"https://i.pravatar.cc/100?img=5",name2:"Ali",photo2:"https://i.pravatar.cc/100?img=12",v1:125,v2:98,freeVoted:false},
-{name1:"Usman",photo1:"https://i.pravatar.cc/100?img=32",name2:"Zain",photo2:"https://i.pravatar.cc/100?img=33",v1:80,v2:90,freeVoted:false}
-];
-let plans=[[100,110,100],[200,220,200],[500,550,500],[1000,1100,1000],[2000,2500,2000],[5000,6100,5000]];
-function toggleAuth(){isLogin=!isLogin;document.getElementById('authTitle').innerText=isLogin?'LOGIN':'SIGNUP';}
-function doAuth(){myName=document.getElementById('aName').value||"You";document.getElementById('pName').innerText=myName;document.getElementById('myNameShow').innerText=myName;let f=document.getElementById('aFile').files[0];if(f){document.getElementById('pPic').src=URL.createObjectURL(f);}document.getElementById('auth').classList.remove('active');show('home');alert('Welcome '+myName+'! Roz Login Pe 5 Coins');coins+=5;updateCoins();}
-function show(id,el){let p=document.getElementById(id);if(!p){alert('Page nahi mili: '+id);return;}document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));p.classList.add('active');if(el){document.querySelectorAll('.nav button').forEach(b=>b.classList.remove('on'));el.classList.add('on');}if(id=='home')renderBattles();if(id=='topup')renderPlans();}
-function updateCoins(){document.getElementById('myCoins').innerText=coins;}
-function renderPlans(){let el=document.getElementById('plans');if(!el)return;el.innerHTML=plans.map(p=>`<div class="card"><b>${p[0]} Coins = ${p[2]} PKR</b><br><span class="gold">Total ${p[1]} Coins (${p[1]-p[0]} Bonus)</span><button class="btn" onclick="alert('Easypaisa Pe ${p[2]} PKR Bhejo + Screenshot Upload Karo')">BUY ${p[0]} COINS</button></div>`).join('');}
-function renderBattles(){let el=document.getElementById('battleList');if(!el)return;el.innerHTML=battles.map((b,i)=>{let total=b.v1+b.v2||1;let p1=Math.round(b.v1/total*100);return `<div class="card"><div class="battle"><div><img src="${b.photo1}"><br>${b.name1}<br><b class="gold">${b.v1} Votes</b></div><div class="vs">VS</div><div><img src="${b.photo2}"><br>${b.name2}<br><b class="gold">${b.v2} Votes</b></div></div><div class="bar"><div style="width:${p1}%"></div><div style="flex:1"></div></div><p class="small">⏰ 11:45:20 | Live Vote | Viewers: 234 | Vote Secret</p><button class="btn2" onclick="freeVote(${i},0)">FREE VOTE ${b.name1}</button><button class="btn2" onclick="freeVote(${i},1)">FREE VOTE ${b.name2}</button><button class="btn" onclick="paidVote(${i},0)">SUPER VOTE ${b.name1} - 1 Coin</button><button class="btn" onclick="paidVote(${i},1)">SUPER VOTE ${b.name2} - 1 Coin</button><button class="btn2" onclick="postComment(prompt('Comment Likho:')||'')">💬 COMMENT</button><button class="btn2" onclick="alert('Rematch')">🔁 REMATCH</button></div>`;}).join('');}
-function freeVote(i,who){if(battles[i].freeVoted){alert('FREE Vote Ho Gaya - Ab TOPUP Karo!');show('topup');return;}let mySide=(battles[i].name1==myName)?0:(battles[i].name2==myName)?1:-1;if(who==mySide){alert('FREE Me Khud Ko Vote Nahi - TOPUP Karo!');show('topup');return;}battles[i].freeVoted=true;if(who==0)battles[i].v1++;else battles[i].v2++;renderBattles();alert('FREE Vote Lag Gaya');}
-function paidVote(i,who){if(coins<1){alert('Coins Khatam - TOPUP Karo!');show('topup');return;}coins--;updateCoins();if(who==0)battles[i].v1++;else battles[i].v2++;renderBattles();alert('SUPER VOTE Lag Gaya! 🔥');}
-function createBattle(){let n=document.getElementById('oppName').value||"Opponent";let p=document.getElementById('oppPhoto').value||"https://i.pravatar.cc/100?img=68";battles.unshift({name1:myName,photo1:document.getElementById('pPic').src,name2:n,photo2:p,v1:0,v2:0,freeVoted:false});renderBattles();alert('Challenge Create Ho Gaya - Photo Lock');}
-function copyNum(){try{navigator.clipboard.writeText('0345-XXXXXXX');}catch(e){}alert('Number Copy Ho Gaya');}
-function saveBio(){document.getElementById('pBio').innerText=document.getElementById('newBio').value||'Bio Yahan Hoga';alert('Bio Change Ho Gaya');}
-function logout(){if(confirm('Logout Karna Hai?')){location.reload();}}
-renderBattles();renderPlans();updateCoins();
-</script>
-  <div id="gang" class="page">
+<div id="gang" class="page">
 <h3 class="gold center">⚔️ GANG WAR 5 vs 5</h3>
 <div class="card"><h4 class="gold">ROYAL KINGS 👑 VS DARK LIONS 🦁</h4>
-<div class="battle"><div><img src="https://i.pravatar.cc/100?img=5"><br><b>ROYAL KINGS</b><br><small>Leader: Hamza</small><br><b class="gold">540 Votes</b></div><div class="vs">VS</div><div><img src="https://i.pravatar.cc/100?img=12"><br><b>DARK LIONS</b><br><small>Leader: Ali</small><br><b class="gold">480 Votes</b></div></div>
-<p class="small">5 Members - Gang War Bhi 12 Hours Ka</p>
-<div class="bar"><div style="width:53%"></div><div style="flex:1"></div></div>
-<button class="btn2" onclick="freeVoteGang()">FREE VOTE - 1 Baar - Poori Gang Ko 1 Vote</button>
-<button class="btn" onclick="paidVoteGang()">SUPER VOTE 1 Coin - Unlimited</button>
-<button class="btn2" onclick="alert('Gang Comment + Emoji')">💬 GANG COMMENT</button>
-<button class="btn2" onclick="alert('Gang Rematch')">🔁 GANG REMATCH</button></div>
-<div class="card"><h4>Create Gang</h4><input id="gangName" placeholder="Gang Naam + Emoji"><input id="gangPhoto" placeholder="Gang Photo URL"><button class="btn" onclick="createGang()">CREATE GANG</button></div>
-<div class="card"><h4>Gang Members</h4><p>1. Hamza - Leader 👑<br>2. Ali<br>3. Usman<br>4. Zain<br>5. Bilal</p><button class="btn2" onclick="alert('Gang Se Nikal Gaye')">GANG SE NIKLO</button></div></div>
+<div class="battle" style="margin-top:10px"><div><img src="https://i.pravatar.cc/100?img=5"><br><b>ROYAL KINGS</b><br><small>Leader: Hamza</small><br><b class="gold"><span id="gangV1">540</span> Votes</b></div><div class="vs">VS</div><div><img src="https://i.pravatar.cc/100?img=12"><br><b>DARK LIONS</b><br><small>Leader: Ali</small><br><b class="gold"><span id="gangV2">480</span> Votes</b></div></div>
+<p class="small" style="margin-top:8px">5 Members • Gang War Also 12 Hours • 1 Vote For Full Gang</p>
+<div class="bar"><div id="gangBar" style="width:53%"></div><div style="flex:1"></div></div>
+<button class="btn2" onclick="freeVoteGang()">FREE VOTE - 1 Vote For Full Gang</button>
+<button class="btn" onclick="paidVoteGang()">SUPER VOTE - 1 Coin - Unlimited</button>
+<div class="row"><button class="btn2" onclick="toast('Gang Comment + Emoji')">💬 COMMENT</button><button class="btn2" onclick="toast('Gang Rematch Started')">🔁 REMATCH</button></div></div>
+<div class="card"><h4>Create Gang</h4><input id="gangName" placeholder="Gang Name + Emoji *"><input id="gangPhoto" placeholder="Gang Photo URL (Optional)"><button class="btn" onclick="createGang()">CREATE GANG</button><p class="small">1 Leader Only • No Gang Bio</p></div>
+<div class="card"><h4>Gang Members</h4><p>1. Hamza - Leader 👑<br>2. Ali<br>3. Usman<br>4. Zain<br>5. Bilal</p><button class="btn2" onclick="toast('You Left The Gang')">LEAVE GANG</button></div>
+<div class="card"><h4>Gang Chat - 5 Members</h4><input id="gangMsg" placeholder="Message To Gang..."><button class="btn2" onclick="sendGangChat()">SEND TO GANG</button></div></div>
 
 <div id="chat" class="page">
 <h3 class="gold">💬 CHAT</h3>
 <div class="card"><p><b>Hamza 🟢 Online</b> <small>Typing...</small></p>
-<div style="background:#111;padding:10px;border-radius:10px;margin:5px 0">Salam bhai! Match dekha? ✓✓ Seen</div>
-<div style="background:#FFD700;color:#000;padding:10px;border-radius:10px;margin:5px 0;text-align:right">Han bhai jeet gaya! 🔥 ✓✓</div>
-<input id="chatMsg" placeholder="Message + Emoji..."><button class="btn" onclick="sendChat()">SEND</button><button class="btn2" onclick="alert('Photo Bhej Sakte Ho')">📷 PHOTO BHEJO</button></div>
-<div class="card"><h4>GANG CHAT - 5 Bande</h4><input id="gangMsg" placeholder="Gang Me Message..."><button class="btn2" onclick="sendGangChat()">SEND TO GANG</button></div>
-<div class="card"><h4>Search Player</h4><input id="searchId" placeholder="Search ID Se"><button class="btn2" onclick="searchPlayer()">SEARCH</button></div></div>
+<div style="background:#1E1E1E;padding:10px;border-radius:12px;margin:8px 0">Hello! Did You See The Match? ✓✓ Seen</div>
+<div style="background:linear-gradient(90deg,#D4AF37,#F5D67B);color:#111;padding:10px;border-radius:12px;margin:8px 0;text-align:right;font-weight:700">Yes! I Won! 🔥 ✓✓</div>
+<div id="chatBox"></div>
+<input id="chatMsg" placeholder="Message + Emoji..." onkeydown="if(event.key==='Enter')sendChat()"><button class="btn" onclick="sendChat()">SEND</button><button class="btn2" onclick="toast('You Can Send Photo')">📷 SEND PHOTO</button></div>
+<div class="card"><h4>🔍 Search Player</h4><input id="searchId" placeholder="Search By ID - Name + Number"><button class="btn2" onclick="searchPlayer()">SEARCH</button></div>
+<div class="card"><h4>📸 Story</h4><img src="https://i.pravatar.cc/300?img=5" style="width:100%;border-radius:14px;border:1px solid #2A2110"><p style="margin-top:8px">Hamza: I Am The BATTLE KING Today! 👑🔥</p><p class="small">Views: 234 • Reply Goes To Chat • Screenshot Is Silent</p><div class="row"><button class="btn2" onclick="toast('Story Liked ❤️')">❤️ LIKE</button><button class="btn2" onclick="toast('Story Reply Goes To Chat')">💬 REPLY</button></div></div>
+<div class="card"><h4>Post Your Story</h4><input id="storyText" placeholder="Text + Emoji"><input type="file"><button class="btn" onclick="postStory()">POST STORY</button></div></div>
 
-<div id="story" class="page">
-<h3 class="gold">📸 STORY - 24 Hours</h3>
-<div class="card"><img src="https://i.pravatar.cc/300?img=5" style="width:100%;border-radius:12px;border:2px solid #FFD700"><p>Hamza: Aaj ka BATTLE KING Main Hun! 👑🔥</p><p class="small">Views: 234 - Reply Chat Me Jayega</p>
-<button class="btn2" onclick="alert('Story Like Ho Gaya')">❤️ LIKE STORY</button><button class="btn2" onclick="alert('Story Reply Chat Me Jayega')">💬 REPLY</button><button class="btn2" onclick="alert('Screenshot Chup Chap - Notification Nahi')">📸 SCREENSHOT - Chup Chap</button></div>
-<div class="card"><h4>Apni Story Lagao</h4><input id="storyText" placeholder="Text + Emoji"><input type="file"><button class="btn" onclick="alert('Story 24 Hours Ke Liye Lag Gayi')">POST STORY</button></div></div>
+<div id="profile" class="page">
+<img id="pPic" class="profilePic" src="https://i.pravatar.cc/200?img=5">
+<h2 class="center gold" id="pName">Your Name</h2><p class="center small" id="pBio">Bio Will Show Here</p>
+<div style="text-align:center;margin:8px 0"><span class="chip">👑 BATTLE KING BADGE</span><span class="chip">🟢 Online</span></div>
+<div class="card center"><b><span id="fCount">0</span> Followers</b> | <b><span id="fgCount">0</span> Following</b> | <b><span id="wCount">2</span> Wins</b><br><span class="small">Total Votes Are Not Shown On Profile</span></div>
+<input id="newBio" placeholder="Write New Bio"><button class="btn2" onclick="saveBio()">CHANGE BIO</button>
+<div class="card"><h4 class="gold">⚙️ PROFILE ACTIONS</h4>
+<button class="btn2" onclick="blockUser()">🚫 BLOCK - Silent</button>
+<button class="btn2" onclick="toast('Unblocked - Follow Again To Connect')">✅ UNBLOCK</button>
+<div class="row"><button class="btn2" onclick="doFollow()">➕ FOLLOW</button><button class="btn2" onclick="doUnfollow()">➖ UNFOLLOW</button></div>
+<button class="btn2" onclick="toast('Reported - Silent')">🚩 REPORT</button>
+<p class="small">Blocked User Cannot: Profile / Vote / Comment / Chat / Story / Challenge<br>No Notification On Block / Report</p></div>
+<button class="btn" onclick="testWinner()">🏆 TEST WINNER VIEW</button>
+<button class="btn2" onclick="logout()">LOGOUT</button>
+<p class="small center" style="margin-top:10px">Logout Works • Account Will Not Delete<br>Help? Chat On WhatsApp</p></div>
 
-<script>
-let gangFreeVoted=false;
-function freeVoteGang(){if(gangFreeVoted){alert('FREE Vote Ho Gaya - Ab TOPUP Karo!');show('topup');return;}gangFreeVoted=true;alert('FREE Vote Lag Gaya - Poori Gang Ko 1 Vote');}
-function paidVoteGang(){if(coins<1){alert('Coins Khatam - TOPUP Karo!');show('topup');return;}coins--;updateCoins();alert('SUPER VOTE Lag Gaya! 🔥');}
-function createGang(){let n=document.getElementById('gangName').value||"Meri Gang";alert('Gang Ban Gayi: '+n+' - Leader Tum Ho');}
-function sendChat(){let m=document.getElementById('chatMsg').value;if(!m)return;if(checkComment(m))return;alert('Message Gaya: '+m);document.getElementById('chatMsg').value='';}
-function sendGangChat(){let m=document.getElementById('gangMsg').value||'';if(!m)return;if(checkComment(m))return;alert('Gang Message Gaya: '+m);document.getElementById('gangMsg').value='';}
-function searchPlayer(){let s=document.getElementById('searchId').value||"Hamza";alert('Player Mila: '+s);}
-function blockUser(){alert('BLOCK HO GAYA - Chup Chap - Notification NAHI Gayi - Wo Kuch Nahi Kar Sakega');}
-</script>
-  <div id="noti" class="page">
-<h3 class="gold center">🔔 NOTIFICATIONS</h3>
-<div class="card"><p>🔥 Ali ne tumhe SUPER VOTE diya!</p><p class="small">Vote Secret Rahega</p></div>
-<div class="card"><p>👑 Tum Jeet Gaye! +100 Coins!</p><p class="small">Winner 100 - Haar 10</p></div>
-<div class="card"><p>💬 Hamza ne Comment Kiya</p><p class="small">Gali Auto Delete</p></div>
-<div class="card"><p>📸 Hamza ne Story Lagai</p></div>
-<div class="card"><p>⚔️ Gang War Shuru Ho Gaya!</p></div>
-<div class="card"><p>➕ Ahmed ne Follow Kiya</p><p class="small">Unfollow / Block Pe Notification NAHI</p></div>
-<button class="btn2" onclick="alert('Notifications Clear Ho Gayi')">CLEAR ALL</button></div>
-
-<div id="winnerPopup" style="display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.92);z-index:99;text-align:center;padding-top:100px">
-<h1 class="gold">🎉🎉🎉</h1><h1 class="gold">👑 WINNER! 👑</h1><h2 id="winnerName">Hamza Jeet Gaya!</h2><p class="gold">+100 Coins Mile!</p><p class="small">Haarne Wale Ko +10 Coins</p>
-<img src="https://i.pravatar.cc/150?img=5" style="width:120px;height:120px;border-radius:50%;border:4px solid #FFD700;margin:15px 0"><br>
-<button class="btn" style="width:220px" onclick="closeWinner()">OK</button><br><button class="btn2" style="width:220px" onclick="alert('Rematch Shuru - Naya 12 Hours Match')">🔁 REMATCH</button></div>
-
-<!-- FIXED: Actions ab alag PAGE hai -->
-<div id="actions" class="page">
-<h3 class="gold center">⚙️ PROFILE ACTIONS</h3>
-<div class="card"><h4 class="gold">Profile Actions - BATTLE KING</h4>
-<button class="btn2" onclick="blockUser()">🚫 BLOCK - Chup Chap - Notification NAHI</button>
-<button class="btn2" onclick="alert('Unblock Ho Gaya - Dobara Follow Karna Hoga')">✅ UNBLOCK</button>
-<button class="btn2" onclick="alert('Follow Ho Gaya')">➕ FOLLOW</button>
-<button class="btn2" onclick="alert('Unfollow Ho Gaya - Notification NAHI')">➖ UNFOLLOW</button>
-<button class="btn2" onclick="alert('Report Ho Gaya - Admin Check Karega')">🚩 REPORT</button>
-<p class="small">Block Wala: Profile / Vote / Comment / Chat / Story / Challenge - Kuch Nahi Kar Sakega</p></div>
-<div class="card"><button class="btn" onclick="testWinner()">🏆 TEST WINNER DEKHO</button><p class="small center">Test ke liye hai - Real me 12 Hours Baad Auto Aayega</p></div>
+<div class="nav hidden" id="bottomNav">
+<button class="on" data-page="home" onclick="show('home',this)">🏠<br>HOME</button>
+<button data-page="leader" onclick="show('leader',this)">🏆<br>LEADER</button>
+<button data-page="gang" onclick="show('gang',this)">⚔️<br>GANG</button>
+<button class="create" onclick="goCreate()">+</button>
+<button data-page="chat" onclick="show('chat',this)">💬<br>CHAT</button>
+<button data-page="profile" onclick="show('profile',this)">👤<br>PROFILE</button>
 </div>
 
+<div id="notiModal" class="modal"><h3 class="gold">🔔 NOTIFICATIONS</h3><p class="small">Click To Open That Match / Profile</p>
+<div class="card" onclick="closeModal('notiModal');show('home',document.querySelector('[data-page=home]'))">🔥 Ali Gave You A SUPER VOTE!<br><small>Vote Stays Secret</small></div>
+<div class="card" onclick="closeModal('notiModal');show('profile',document.querySelector('[data-page=profile]'))">👑 You Won! +100 Coins!</div>
+<div class="card">💬 Hamza Commented • Bad Comment Auto Delete</div>
+<div class="card">📸 Hamza Posted A Story</div><div class="card">⚔️ Gang War Started!</div><div class="card">➕ Ahmed Followed You</div>
+<button class="btn2" onclick="toast('Notifications Cleared')">CLEAR ALL</button><button class="btn" onclick="closeModal('notiModal')">CLOSE</button></div>
+
+<div id="topupModal" class="modal"><h3 class="gold">TOPUP - Easypaisa Only</h3>
+<div class="card"><b>Easypaisa: 03430864009</b><br><small>Name: Atiq ur Rehman</small><br><button class="btn2" onclick="copyNum()">COPY NUMBER</button><p class="small">1 Coin = 1 PKR • Upload Screenshot • Status Will Show Pending • Coins After Admin Approve</p></div>
+<div id="plans"></div>
+<div class="card"><h4>Upload Screenshot</h4>
+<select id="topupPlan"><option value="110">100 Coins = 100 PKR - Total 110</option><option value="220">200 Coins = 200 PKR - Total 220</option><option value="550">500 Coins = 500 PKR - Total 550</option><option value="1100">1000 Coins = 1000 PKR - Total 1100</option><option value="2500">2000 Coins = 2000 PKR - Total 2500</option><option value="6100">5000 Coins = 5000 PKR - Total 6100</option></select>
+<input type="file" id="ssFile"><button class="btn" onclick="submitSS()">SUBMIT SCREENSHOT</button><p class="small" id="ssStatus"></p><p class="small" id="myPending"></p></div>
+<button class="btn2" onclick="closeModal('topupModal')">CLOSE</button></div>
+
+<div id="adminPassModal" class="modal" style="text-align:center;padding-top:90px"><div style="font-size:50px">🔐</div><h2 class="gold">ADMIN PANEL</h2><p class="small">Admin Only - Enter Password</p><input id="adminPassInput" type="password" placeholder="Admin Password *" style="max-width:320px;margin:14px auto"><button class="btn" style="max-width:320px;margin:10px auto" onclick="checkAdminPass()">OPEN ADMIN PANEL</button><button class="btn2" style="max-width:320px;margin:0 auto" onclick="closeModal('adminPassModal');logoCount=0">CANCEL</button></div>
+
+<div id="adminModal" class="modal"><div class="adminHead">👑 ADMIN PANEL - BATTLE KING<br><small style="color:#333">Atiq ur Rehman • 03430864009</small></div>
+<div class="card" style="margin-top:12px"><h3>📊 Stats</h3><p>Total Users: <b class="gold" id="adminUsersCount">5</b> • Live Battles: <b class="gold" id="adminBattlesCount">2</b> • Pending Topups: <b class="gold" id="adminPendingCount">0</b><br>Your Coins: <b class="gold" id="adminMyCoins">100</b></p></div>
+<div class="card"><h3>⏳ Pending Topup Requests</h3><p class="small">Approve = User Gets Coins • Reject = No Coins</p><div id="pendingList"></div></div>
+<div class="card"><h3>👥 Users - Block / Give Coins</h3><div id="adminUsersList"></div></div>
+<div class="card"><h3>⚔️ Battles Control</h3><div id="adminBattlesList"></div></div>
+<div class="card"><h3>🪙 Give Coins To User</h3><input id="giveName" placeholder="User Name"><input id="giveCoins" type="number" placeholder="How Many Coins?"><button class="btn" onclick="adminGiveCoins()">GIVE COINS</button></div>
+<button class="btnRed" onclick="closeModal('adminModal');toast('Admin Panel Closed')">🔒 CLOSE ADMIN</button></div>
+
+<div id="winnerPopup" class="modal" style="text-align:center;padding-top:70px"><h1>🎉🎉🎉</h1><h1 class="gold">👑 WINNER! 👑</h1><h2 id="winnerName">Hamza Won!</h2><p class="gold">+100 Coins Received!</p><p class="small">Loser Gets +10 Coins • Gold Confetti</p><img src="https://i.pravatar.cc/150?img=5" style="width:120px;height:120px;border-radius:50%;border:3px solid #D4AF37;margin:15px 0"><br><button class="btn" style="width:240px" onclick="closeWinner()">OK</button><br><button class="btn2" style="width:240px" onclick="closeWinner();toast('Rematch Started - New 12 Hours Match')">🔁 REMATCH</button></div>
+
+<div id="toast" class="toast"></div>
 <script>
+let coins=100,isLogin=true,myName="You",myVotes=120,myWins=2,gangFreeVoted=false,gangV1=540,gangV2=480,isBlocked=false,isFollowing=false;
+let logoCount=0,logoTimer=null;
+let pendingTopups=[];
+let adminUsers=[
+{name:"Hamza",coins:1250,blocked:false},{name:"Ali",coins:980,blocked:false},{name:"Usman",coins:870,blocked:false},{name:"Zain",coins:700,blocked:false},{name:"Ahmed",coins:800,blocked:false}
+];
+let battles=[
+{name1:"Hamza",photo1:"https://i.pravatar.cc/100?img=5",name2:"Ali",photo2:"https://i.pravatar.cc/100?img=12",v1:125,v2:98,freeVoted:false,comments:["What A Match!","Hamza Will Win!"]},
+{name1:"Usman",photo1:"https://i.pravatar.cc/100?img=32",name2:"Zain",photo2:"https://i.pravatar.cc/100?img=33",v1:80,v2:90,freeVoted:false,comments:["Both Are Best 👑"]}
+];
+let plans=[[100,110,100],[200,220,200],[500,550,500],[1000,1100,1000],[2000,2500,2000],[5000,6100,5000]];
 let badWords=['gali','bakwas','chutiya','behenchod','madarchod','kutta','harami'];
-function checkComment(text){if(!text)return false;let low=text.toLowerCase();for(let w of badWords){if(low.includes(w)){alert('GALI WALA COMMENT AUTO DELETE - Dobara Gali Pe Block');return true;}}return false;}
-function postComment(text){if(!text)return false;if(checkComment(text))return false;alert('Comment Lag Gaya: '+text);return true;}
-function checkWinner(){let b=battles[0];let winner=b.v1>=b.v2?b.name1:b.name2;document.getElementById('winnerName').innerText=winner+' Jeet Gaya!';document.getElementById('winnerPopup').style.display='block';for(let i=0;i<40;i++){let c=document.createElement('div');c.innerHTML='🎉';c.style.position='fixed';c.style.left=Math.random()*100+'%';c.style.top='-20px';c.style.fontSize='25px';c.style.zIndex='100';document.body.appendChild(c);setTimeout(()=>{c.style.transition='all 2s';c.style.top='100%';},100);setTimeout(()=>c.remove(),2500);}if(winner==myName){coins+=100;myWins++;document.getElementById('myWins').innerText=myWins;document.getElementById('wCount').innerText=myWins;alert('TUM JEET GAYE! +100 Coins! 👑');}else{coins+=10;alert('Haar Gaye - +10 Coins Mile');}updateCoins();}
+function esc(s){return String(s).replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+function toast(t){let e=document.getElementById('toast');e.innerText=t;e.style.display='block';clearTimeout(e._t);e._t=setTimeout(()=>e.style.display='none',2400);}
+function openModal(id){document.getElementById(id).style.display='block';if(id=='topupModal')renderPlans();}
+function closeModal(id){document.getElementById(id).style.display='none';}
+function logoClick(){logoCount++;clearTimeout(logoTimer);logoTimer=setTimeout(()=>{logoCount=0;},4000);if(logoCount>=13){logoCount=0;document.getElementById('adminPassInput').value='';openModal('adminPassModal');document.getElementById('adminPassInput').focus();}}
+function checkAdminPass(){let p=document.getElementById('adminPassInput').value.trim();if(p==='726609'){closeModal('adminPassModal');renderAdmin();openModal('adminModal');toast('Welcome Admin 👑');}else{toast('Wrong Password!');document.getElementById('adminPassInput').value='';}}
+function renderAdmin(){
+document.getElementById('adminUsersCount').innerText=adminUsers.length+1;
+document.getElementById('adminBattlesCount').innerText=battles.length;
+document.getElementById('adminPendingCount').innerText=pendingTopups.filter(x=>x.status==='Pending').length;
+document.getElementById('adminMyCoins').innerText=coins;
+let pl=document.getElementById('pendingList');
+if(pendingTopups.length===0){pl.innerHTML='<p class="small">No Pending Request</p>';}
+else{pl.innerHTML=pendingTopups.map((t,i)=>`<div style="border-top:1px solid #2A2110;padding:10px 0"><b>${esc(t.user)}</b> - ${t.coins} Coins - ${t.pkr} PKR<br><small>${t.status} • ${t.time}</small>${t.status==='Pending'?`<div class="row"><button class="btn" onclick="approveTopup(${i})">✅ APPROVE</button><button class="btnRed" onclick="rejectTopup(${i})">❌ REJECT</button></div>`:''}</div>`).join('');}
+document.getElementById('adminUsersList').innerHTML=adminUsers.map((u,i)=>`<div style="border-top:1px solid #2A2110;padding:10px 0"><b>${esc(u.name)}</b> - ${u.coins} Coins - ${u.blocked?'🚫 BLOCKED':'✅ Active'}<div class="row"><button class="btn2" onclick="toggleBlockUser(${i})">${u.blocked?'UNBLOCK':'BLOCK'}</button><button class="btn2" onclick="adminGiveTo(${i})">+100 COINS</button></div></div>`).join('');
+document.getElementById('adminBattlesList').innerHTML=battles.length===0?'<p class="small">No Battles</p>':battles.map((b,i)=>`<div style="border-top:1px solid #2A2110;padding:8px 0"><b>${esc(b.name1)} VS ${esc(b.name2)}</b> - ${b.v1} : ${b.v2}<button class="btnRed" onclick="adminDeleteBattle(${i})">DELETE BATTLE</button></div>`).join('');
+}
+function approveTopup(i){let t=pendingTopups[i];if(!t||t.status!=='Pending')return;t.status='Approved';if(t.user===myName){coins+=t.coins;updateCoins();}else{let u=adminUsers.find(x=>x.name===t.user);if(u)u.coins+=t.coins;else adminUsers.push({name:t.user,coins:t.coins,blocked:false});}renderAdmin();toast('Approved - '+t.coins+' Coins Given');}
+function rejectTopup(i){let t=pendingTopups[i];if(!t)return;t.status='Rejected';renderAdmin();toast('Rejected - No Coins Given');}
+function toggleBlockUser(i){adminUsers[i].blocked=!adminUsers[i].blocked;renderAdmin();toast(adminUsers[i].blocked?'User Blocked':'User Unblocked');}
+function adminGiveTo(i){adminUsers[i].coins+=100;renderAdmin();toast(adminUsers[i].name+' Got +100 Coins');}
+function adminDeleteBattle(i){if(!confirm('Delete This Battle?'))return;battles.splice(i,1);renderBattles();renderAdmin();toast('Battle Deleted');}
+function adminGiveCoins(){let n=document.getElementById('giveName').value.trim();let c=parseInt(document.getElementById('giveCoins').value);if(!n||!c||c<=0){toast('Enter Name + Valid Coins!');return;}if(n===myName){coins+=c;updateCoins();}else{let u=adminUsers.find(x=>x.name.toLowerCase()===n.toLowerCase());if(u)u.coins+=c;else adminUsers.push({name:n,coins:c,blocked:false});}document.getElementById('giveName').value='';document.getElementById('giveCoins').value='';renderAdmin();toast(n+' Got '+c+' Coins');}
+function toggleAuth(){isLogin=!isLogin;document.getElementById('authTitle').innerText=isLogin?'LOGIN':'SIGNUP';}
+function doAuth(){let n=document.getElementById('aName').value.trim();let p=document.getElementById('aPass').value.trim();if(!n){toast('Enter Name!');return;}if(!p){toast('Enter Password!');return;}myName=n;document.getElementById('pName').innerText=myName;document.getElementById('myNameShow').innerText=myName;let f=document.getElementById('aFile').files[0];if(f){document.getElementById('pPic').src=URL.createObjectURL(f);}let url=document.getElementById('aPhoto').value.trim();if(url)document.getElementById('pPic').src=url;document.getElementById('auth').classList.remove('active');document.getElementById('topBar').classList.remove('hidden');document.getElementById('bottomNav').classList.remove('hidden');show('home',document.querySelector('[data-page=home]'));coins+=5;updateCoins();toast('Welcome '+myName+'! Daily Login +5 Coins');}
+function goCreate(){show('home',document.querySelector('[data-page=home]'));setTimeout(()=>{document.getElementById('createCard').scrollIntoView({behavior:'smooth'});document.getElementById('oppName').focus();},120);}
+function show(id,el){let p=document.getElementById(id);if(!p){toast('Page Not Found');return;}document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));p.classList.add('active');if(el&&el.dataset&&el.dataset.page){document.querySelectorAll('.nav button[data-page]').forEach(b=>b.classList.remove('on'));el.classList.add('on');}if(id=='home')renderBattles();window.scrollTo(0,0);}
+function updateCoins(){document.getElementById('myCoins').innerText=coins;}
+function updateGang(){document.getElementById('gangV1').innerText=gangV1;document.getElementById('gangV2').innerText=gangV2;let tot=gangV1+gangV2||1;document.getElementById('gangBar').style.width=Math.round(gangV1/tot*100)+'%';}
+function renderPlans(){let el=document.getElementById('plans');el.innerHTML=plans.map(p=>`<div class="card"><b>${p[0]} Coins = ${p[2]} PKR</b><br><span class="gold">Total ${p[1]} Coins (${p[1]-p[0]} Bonus)</span><button class="btn" onclick="toast('Send ${p[2]} PKR To Easypaisa 03430864009 - Atiq ur Rehman + Upload Screenshot')">BUY ${p[0]} COINS</button></div>`).join('');}
+function renderBattles(){let el=document.getElementById('battleList');if(battles.length===0){el.innerHTML='<div class="card center">No Live Battle - Create The First Battle!</div>';return;}el.innerHTML=battles.map((b,i)=>{let total=b.v1+b.v2||1;let p1=Math.round(b.v1/total*100);return `<div class="card"><div class="battle"><div><img src="${esc(b.photo1)}"><br>${esc(b.name1)}<br><b class="gold">${b.v1} Votes</b></div><div class="vs">VS</div><div><img src="${esc(b.photo2)}"><br>${esc(b.name2)}<br><b class="gold">${b.v2} Votes</b></div></div><div class="bar"><div style="width:${p1}%"></div><div style="flex:1"></div></div><p class="small">⏰ 11:45:20 | Live Vote | Viewers: 234 | Vote Is Secret</p><div class="row"><button class="btn2" onclick="freeVote(${i},0)">FREE VOTE ${esc(b.name1)}</button><button class="btn2" onclick="freeVote(${i},1)">FREE VOTE ${esc(b.name2)}</button></div><div class="row"><button class="btn" onclick="paidVote(${i},0)">SUPER ${esc(b.name1)}</button><button class="btn" onclick="paidVote(${i},1)">SUPER ${esc(b.name2)}</button></div><p class="small" style="margin-top:8px">💬 ${b.comments.map(esc).join(' • ')||'No Comment - Write First Comment!'}</p><div class="row"><button class="btn2" onclick="doComment(${i})">💬 COMMENT</button><button class="btn2" onclick="toast('Rematch Started')">🔁 REMATCH</button></div></div>`;}).join('');}
+function checkGali(t){let low=t.toLowerCase();for(let w of badWords){if(low.includes(w)){toast('BAD COMMENT AUTO DELETED - Next Time Block');return true;}}return false;}
+function doComment(i){let t=prompt('Write Comment:');if(t===null)return;if(!t.trim()){toast('Empty Comment Not Allowed!');return;}if(checkGali(t))return;battles[i].comments.push(t.trim());renderBattles();toast('Comment Posted');}
+function freeVote(i,who){if(battles[i].freeVoted){toast('FREE Vote Done - Now Use SUPER VOTE!');openModal('topupModal');return;}let mySide=(battles[i].name1==myName)?0:(battles[i].name2==myName)?1:-1;if(who==mySide){toast('You Cannot Vote For Yourself!');return;}battles[i].freeVoted=true;if(who==0)battles[i].v1++;else battles[i].v2++;myVotes++;document.getElementById('myVotes').innerText=myVotes;renderBattles();toast('FREE Vote Added');}
+function paidVote(i,who){if(coins<1){toast('No Coins - Topup Now!');openModal('topupModal');return;}coins--;updateCoins();if(who==0)battles[i].v1++;else battles[i].v2++;myVotes++;document.getElementById('myVotes').innerText=myVotes;renderBattles();toast('SUPER VOTE Added! 🔥');}
+function freeVoteGang(){if(gangFreeVoted){toast('FREE Vote Done');return;}gangFreeVoted=true;gangV1++;updateGang();toast('FREE Vote - 1 Vote For Full Gang');}
+function paidVoteGang(){if(coins<1){toast('No Coins - Topup Now!');openModal('topupModal');return;}coins--;updateCoins();gangV1++;updateGang();toast('SUPER VOTE Added! 🔥');}
+function createBattle(){let n=document.getElementById('oppName').value.trim();if(!n){toast('Enter Opponent Name!');return;}let p=document.getElementById('oppPhoto').value.trim()||"https://i.pravatar.cc/100?img=68";battles.unshift({name1:myName,photo1:document.getElementById('pPic').src,name2:n,photo2:p,v1:0,v2:0,freeVoted:false,comments:[]});document.getElementById('oppName').value='';document.getElementById('oppPhoto').value='';renderBattles();toast('Challenge Created - Photo Locked');}
+function createGang(){let n=document.getElementById('gangName').value.trim();if(!n){toast('Enter Gang Name!');return;}document.getElementById('gangName').value='';toast('Gang Created: '+n+' - You Are Leader');}
+function sendChat(){let inp=document.getElementById('chatMsg');let m=inp.value.trim();if(!m){toast('Empty Message Not Allowed!');return;}if(checkGali(m))return;document.getElementById('chatBox').innerHTML+=`<div style="background:linear-gradient(90deg,#D4AF37,#F5D67B);color:#111;padding:10px;border-radius:12px;margin:8px 0;text-align:right;font-weight:700">${esc(m)} ✓✓</div>`;inp.value='';}
+function sendGangChat(){let m=document.getElementById('gangMsg').value.trim();if(!m){toast('Empty Message Not Allowed!');return;}if(checkGali(m))return;toast('Gang Message Sent: '+m);document.getElementById('gangMsg').value='';}
+function searchPlayer(){let s=document.getElementById('searchId').value.trim();if(!s){toast('Enter Name To Search!');return;}toast('Player Found: '+s);}
+function postStory(){let t=document.getElementById('storyText').value.trim();if(!t){toast('Write Story Text!');return;}document.getElementById('storyText').value='';toast('Story Posted For 24 Hours');}
+function blockUser(){isBlocked=true;toast('BLOCKED - Silent - No Notification Sent');}
+function doFollow(){if(isFollowing){toast('Already Following');return;}isFollowing=true;document.getElementById('fCount').innerText=1;toast('Followed');}
+function doUnfollow(){if(!isFollowing){toast('Not Following Yet');return;}isFollowing=false;document.getElementById('fCount').innerText=0;toast('Unfollowed - No Notification');}
+function copyNum(){try{navigator.clipboard.writeText('03430864009');}catch(e){}toast('Number Copied - 03430864009');}
+function submitSS(){let f=document.getElementById('ssFile').files[0];if(!f){toast('Select Screenshot First!');return;}let c=parseInt(document.getElementById('topupPlan').value);let plan=plans.find(x=>x[1]===c);let pkr=plan?plan[2]:c;pendingTopups.unshift({user:myName,coins:c,pkr:pkr,status:'Pending',time:new Date().toLocaleString()});document.getElementById('ssStatus').innerText='⏳ Pending - Coins After Admin Approve';document.getElementById('myPending').innerText='Your Request Sent To Admin - '+c+' Coins Pending';toast('Pending - Admin Will Approve');}
+function saveBio(){let v=document.getElementById('newBio').value.trim();if(!v){toast('Bio Is Empty!');return;}document.getElementById('pBio').innerText=v;document.getElementById('newBio').value='';toast('Bio Changed');}
+function logout(){if(confirm('Do You Want To Logout?')){location.reload();}}
+function checkWinner(){let b=battles[0];if(!b){toast('No Battle Found');return;}let winner=b.v1>=b.v2?b.name1:b.name2;document.getElementById('winnerName').innerText=winner+' Won!';document.getElementById('winnerPopup').style.display='block';for(let i=0;i<35;i++){let c=document.createElement('div');c.innerHTML='🎉';c.style.position='fixed';c.style.left=Math.random()*100+'%';c.style.top='-20px';c.style.fontSize='24px';c.style.zIndex='200';c.style.pointerEvents='none';document.body.appendChild(c);setTimeout(()=>{c.style.transition='all 2s';c.style.top='100%';},100);setTimeout(()=>c.remove(),2500);}if(winner==myName){coins+=100;myWins++;document.getElementById('myWins').innerText=myWins;document.getElementById('wCount').innerText=myWins;toast('YOU WON! +100 Coins! 👑');}else{coins+=10;toast('You Lost - +10 Coins Received');}updateCoins();}
 function closeWinner(){document.getElementById('winnerPopup').style.display='none';}
 function testWinner(){checkWinner();}
-
-// --- FIX: ACTION BUTTON KHUD LAG JAYEGA - PART 1 ME HAATH SE ADD KARNE KI ZAROORAT NAHI ---
-(function(){
-  let nav = document.querySelector('.nav');
-  if(nav && !document.getElementById('actionNavBtn')){
-    let btn = document.createElement('button');
-    btn.id = 'actionNavBtn';
-    btn.innerHTML = '⚙️<br>ACTION';
-    btn.onclick = function(){ show('actions', this); };
-    nav.appendChild(btn);
-  }
-})();
+document.getElementById('adminPassInput').addEventListener('keydown',function(e){if(e.key==='Enter')checkAdminPass();});
+renderBattles();renderPlans();updateCoins();updateGang();
 </script>
 </body>
 </html>
